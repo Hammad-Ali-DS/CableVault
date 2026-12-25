@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CableVault
  * Description: Manage products with their name, variation and color.
- * Version:     0.0.1
+ * Version:     0.0.2
  * Author:      Hammad-Ali-DS
  * Text Domain: cablevault
  */
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CABLEVAULT_VERSION', '0.0.1' );
+define( 'CABLEVAULT_VERSION', '0.0.2' );
 define( 'CABLEVAULT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CABLEVAULT_URL', plugin_dir_url( __FILE__ ) );
 
