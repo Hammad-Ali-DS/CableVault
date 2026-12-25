@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CableVault
  * Description: Manage products with their name, variation and color.
- * Version:     0.0.2
+ * Version:     0.0.03
  * Author:      Hammad-Ali-DS
  * Text Domain: cablevault
  */
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CABLEVAULT_VERSION', '0.0.2' );
+define( 'CABLEVAULT_VERSION', '0.0.03' );
 define( 'CABLEVAULT_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CABLEVAULT_URL', plugin_dir_url( __FILE__ ) );
 
@@ -20,6 +20,8 @@ require_once CABLEVAULT_PATH . 'includes/post-type.php';
 require_once CABLEVAULT_PATH . 'includes/meta-boxes.php';
 require_once CABLEVAULT_PATH . 'includes/details.php';
 require_once CABLEVAULT_PATH . 'includes/front.php';
+require_once CABLEVAULT_PATH . 'includes/parts.php';
+require_once CABLEVAULT_PATH . 'includes/elementor.php';
 
 // Refresh permalinks so product URLs work immediately.
 register_activation_hook( __FILE__, function () {

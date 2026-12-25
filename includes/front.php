@@ -19,13 +19,15 @@ add_filter( 'template_include', function ( $template ) {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-    if ( ! is_singular( 'cv_product' ) && ! is_post_type_archive( 'cv_product' ) && ! is_tax( 'cv_category' ) ) {
-        return;
+    wp_register_style( 'cv-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap', array(), null );
+    wp_register_style( 'cv-front', CABLEVAULT_URL . 'assets/front.css', array(), filemtime( CABLEVAULT_PATH . 'assets/front.css' ) );
+    wp_register_script( 'cv-front', CABLEVAULT_URL . 'assets/front.js', array(), filemtime( CABLEVAULT_PATH . 'assets/front.js' ), true );
+    if ( is_singular( 'cv_product' ) || is_post_type_archive( 'cv_product' ) || is_tax( 'cv_category' ) ) {
+        wp_enqueue_style( 'cv-fonts' );
+        wp_enqueue_style( 'cv-front' );
+        wp_enqueue_script( 'cv-front' );
     }
-    wp_enqueue_style( 'cv-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap', array(), null );
-    wp_enqueue_style( 'cv-front', CABLEVAULT_URL . 'assets/front.css', array(), filemtime( CABLEVAULT_PATH . 'assets/front.css' ) );
-    wp_enqueue_script( 'cv-front', CABLEVAULT_URL . 'assets/front.js', array(), filemtime( CABLEVAULT_PATH . 'assets/front.js' ), true );
-} );
+}, 5 );
 
 // Header and footer that work with both classic and block themes.
 function cablevault_header() {
